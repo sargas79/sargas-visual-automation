@@ -189,6 +189,20 @@ export const spells = {
         range: { value: "120 feet" }
       }
     }),
+  /** Force Rain: 1 to 3 actions; a variant (overlay) fixes the time and the area. */
+  forceRain: ({ actions = "1 to 3" } = {}) =>
+    spell({
+      name: "Force Rain",
+      slug: "force-rain",
+      system: {
+        traits: { value: ["concentrate", "force", "manipulate"] },
+        damage: { 0: { formula: "4d6", type: "force", kinds: ["damage"] } },
+        range: { value: "60 feet" },
+        time: { value: actions },
+        area: actions === "2" || actions === "3" ? { type: "burst", value: 10 } : { type: "square", value: 5 },
+        defense: { save: { statistic: "reflex", basic: true } }
+      }
+    }),
   ignition: () =>
     spell({
       name: "Ignition",

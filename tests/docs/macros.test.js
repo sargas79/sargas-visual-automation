@@ -3,12 +3,15 @@
  * only (no Sequencer / Tagger), and every macro runs against a mocked SVA using only the
  * documented builder methods (docs/architecture.md, docs/api.md).
  */
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { normalizeEffect } from "../../src/shared/descriptors.js";
 
 const DIR = join(import.meta.dirname, "../../packs-src/sva-macros");
+const ROOT = join(import.meta.dirname, "../..");
+/** Animations shipped with the module itself (original art, see assets/README.md). */
+const OWN_ASSETS = "modules/sargas-visual-automation/assets/";
 const docs = readdirSync(DIR)
   .filter((f) => f.endsWith(".json"))
   .map((file) => ({ file, doc: JSON.parse(readFileSync(join(DIR, file), "utf8")) }));
@@ -112,8 +115,8 @@ async function runMacro(command, targets) {
 }
 
 describe("example macros compendium", () => {
-  it("has the 16 example macros", () => {
-    expect(docs).toHaveLength(16);
+  it("has the 17 example macros", () => {
+    expect(docs).toHaveLength(17);
   });
 
   it.each(docs)("$file is a valid Macro document", ({ doc }) => {
@@ -145,7 +148,12 @@ describe("example macros compendium", () => {
       expect(effects.length).toBeGreaterThan(0);
       for (const effect of effects) {
         expect(() => normalizeEffect(effect)).not.toThrow();
-        expect(effect.file).toMatch(/^jb2a\.[a-z0-9_.]+$/);
+        if (effect.file.startsWith(OWN_ASSETS)) {
+          const path = effect.file.slice("modules/sargas-visual-automation/".length);
+          expect(existsSync(join(ROOT, path)), `${effect.file} is not in the repo`).toBe(true);
+        } else {
+          expect(effect.file).toMatch(/^jb2a\.[a-z0-9_.]+$/);
+        }
         if (effect.layer) expect(LAYERS.has(effect.layer)).toBe(true);
       }
     }

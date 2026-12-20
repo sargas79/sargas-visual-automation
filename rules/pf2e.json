@@ -373,6 +373,95 @@
       }
     },
     {
+      "id": "spell-force-rain",
+      "label": "Force Rain (1 action, 5-foot square)",
+      "enabled": true,
+      "priority": 100,
+      "match": {
+        "key": "force-rain",
+        "type": "spell"
+      },
+      "recipe": {
+        "version": 1,
+        "preset": "area",
+        "animation": "modules/sargas-visual-automation/assets/force-rain/force-rain_square.webm",
+        "options": {
+          "scale": 1.92,
+          "impactOffset": -1900,
+          "stagger": 150
+        },
+        "triggers": ["areaPlaced"],
+        "stages": {
+          "impact": {
+            "animation": "modules/sargas-visual-automation/assets/force-rain/force-rain_impact.webm",
+            "options": {
+              "scale": 1.4
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "spell-force-rain-2-actions",
+      "label": "Force Rain (2 actions, 10-foot burst)",
+      "enabled": true,
+      "priority": 101,
+      "match": {
+        "key": "force-rain",
+        "type": "spell",
+        "traits": ["actions:2"]
+      },
+      "recipe": {
+        "version": 1,
+        "preset": "area",
+        "animation": "modules/sargas-visual-automation/assets/force-rain/force-rain_burst.webm",
+        "options": {
+          "scale": 1.92,
+          "impactOffset": -2500,
+          "stagger": 200
+        },
+        "triggers": ["areaPlaced"],
+        "stages": {
+          "impact": {
+            "animation": "modules/sargas-visual-automation/assets/force-rain/force-rain_impact.webm",
+            "options": {
+              "scale": 1.4
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "spell-force-rain-3-actions",
+      "label": "Force Rain (3 actions, homing shards)",
+      "enabled": true,
+      "priority": 102,
+      "match": {
+        "key": "force-rain",
+        "type": "spell",
+        "traits": ["actions:3"]
+      },
+      "recipe": {
+        "version": 1,
+        "preset": "area",
+        "animation": "modules/sargas-visual-automation/assets/force-rain/force-rain_charge.webm",
+        "options": {
+          "scale": 1.92,
+          "impactOffset": -2500,
+          "stagger": 180
+        },
+        "triggers": ["areaPlaced"],
+        "stages": {
+          "impact": {
+            "animation": "modules/sargas-visual-automation/assets/force-rain/force-rain_homing.webm",
+            "options": {
+              "scale": 3
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "spell-force-barrage",
       "label": "Force Barrage",
       "enabled": true,
@@ -405,17 +494,13 @@
       "recipe": {
         "version": 1,
         "preset": "area",
-        "animation": "jb2a.fireball.explosion.orange",
-        "options": {},
-        "triggers": ["areaPlaced"],
-        "stages": {
-          "projectile": {
-            "animation": "jb2a.fireball.beam.orange",
-            "options": {}
-          }
+        "animation": "modules/sargas-visual-automation/assets/fireball/fireball_explosion.webm",
+        "options": {
+          "scale": 1.25
         },
+        "triggers": ["areaPlaced"],
         "sound": {
-          "file": "modules/soundfxlibrary/Combat/Single/Spell%20Impact/spell-impact-3.mp3",
+          "file": "modules/sargas-visual-automation/assets/fireball/fireball_explosion.ogg",
           "volume": 0.6
         }
       }

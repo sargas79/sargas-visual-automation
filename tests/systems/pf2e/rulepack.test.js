@@ -1,10 +1,13 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { describeItem } from "../../../src/systems/pf2e/descriptors.js";
 import { EVENT_TYPES } from "../../../src/shared/events.js";
 import { consumables, effects, npcAttacks, spells, weapons } from "./helpers/fixtures.js";
 
 const pack = JSON.parse(readFileSync(new URL("../../../rules/pf2e.json", import.meta.url), "utf8"));
+/** Animations shipped with the module itself (original art, see assets/README.md). */
+const OWN_PREFIX = "modules/sargas-visual-automation/";
+const OWN_ASSETS = `${OWN_PREFIX}assets/`;
 const jb2a = new Set(JSON.parse(readFileSync(new URL("./jb2a-paths.json", import.meta.url), "utf8")).paths);
 
 const PRESETS = ["melee", "ranged", "onToken", "area", "aura", "teleport"];
@@ -86,13 +89,26 @@ describe("rules/pf2e.json", () => {
     }
   });
 
-  it("only uses real JB2A database paths", () => {
+  it("only uses real JB2A database paths or SVA's own bundled animations", () => {
     for (const rule of pack.rules) {
       for (const path of animations(rule.recipe)) {
+        if (path.startsWith(OWN_ASSETS)) {
+          const file = new URL(`../../../${path.slice(OWN_PREFIX.length)}`, import.meta.url);
+          expect(existsSync(file), `${rule.id}: ${path} is not in the repo`).toBe(true);
+          continue;
+        }
         expect(path.startsWith("jb2a."), `${rule.id}: ${path}`).toBe(true);
         expect(jb2a.has(path), `${rule.id}: ${path} not in JB2A 0.9.3`).toBe(true);
       }
     }
+  });
+
+  it("plays the Force Rain version that matches the actions spent", () => {
+    const base = describeItem(spells.forceRain());
+    expect(resolve(base)?.id).toBe("spell-force-rain");
+    expect(resolve(describeItem(spells.forceRain({ actions: "1" })))?.id).toBe("spell-force-rain");
+    expect(resolve(describeItem(spells.forceRain({ actions: "2" })))?.id).toBe("spell-force-rain-2-actions");
+    expect(resolve(describeItem(spells.forceRain({ actions: "3" })))?.id).toBe("spell-force-rain-3-actions");
   });
 
   it("maps at least 40 spells and every weapon group", () => {

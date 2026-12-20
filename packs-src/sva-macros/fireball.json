@@ -1,0 +1,19 @@
+{
+  "_id": "svaExample000017",
+  "_key": "!macros!svaExample000017",
+  "name": "Fireball",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/svg/fire.svg",
+  "command": "/**\n * SVA example: Fireball\n * A ball of fire flies from the caster to every target and bursts over a 20-foot radius, with a launch\n * whoosh and an explosion. Uses SVA's own fireball animations and sounds (assets/fireball/): no JB2A needed.\n *\n * Usage: select the caster, target one or more tokens (the centre of each burst), run.\n * Requires: Sargas Visual Automation. No Sequencer needed.\n */\nconst SVA = game.modules.get(\"sargas-visual-automation\")?.api;\nif (!SVA?.ready) return ui.notifications.error(\"Sargas Visual Automation is not ready.\");\n\nconst RADIUS_FT = 20; // burst radius in scene units (PF2e and D&D 5e Fireball: 20 ft)\nconst VOLUME = 0.8;\nconst DIR = \"modules/sargas-visual-automation/assets/fireball\";\nconst FLIGHTS = [15, 30, 60, 90]; // flight clips drawn at 100 px per 5 ft, 50 px padding each side\nconst FILES = {\n  flight: (ft) => `${DIR}/fireball_projectile_${ft}ft.webm`,\n  burst: `${DIR}/fireball_explosion.webm`,\n  launch: `${DIR}/fireball_launch.ogg`,\n  boom: `${DIR}/fireball_explosion.ogg`\n};\n\nconst caster = canvas.tokens.controlled[0] ?? token;\nconst targets = [...game.user.targets];\nif (!targets.length) return ui.notifications.warn(\"Target at least one token (the centre of the burst).\");\nconst sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nconst gridPx = canvas.grid.size ?? 100;\nconst gridDistance = canvas.scene.grid.distance || 5;\n// The fire fills about 80% of the burst clip, so the clip is drawn 1.25 times the burst's width.\nconst burstSquares = ((2 * RADIUS_FT) / gridDistance) * 1.25;\n\nconst runs = [];\nfor (const target of targets) {\n  const seq = SVA.sequence();\n  if (caster && caster !== target) {\n    const feet = canvas.grid.measurePath([caster.center, target.center]).distance;\n    const flight = FLIGHTS.reduce((best, ft) => (Math.abs(ft - feet) < Math.abs(best - feet) ? ft : best));\n    seq.sound(FILES.launch, { volume: VOLUME });\n    seq\n      .effect()\n      .file(FILES.flight(flight))\n      .atLocation(caster)\n      .stretchTo(target)\n      .scale(gridPx / 100)\n      .waitUntilFinished(-120);\n  }\n  seq.sound(FILES.boom, { volume: VOLUME });\n  seq.effect().file(FILES.burst).atLocation(target).size(burstSquares, burstSquares, { gridUnits: true });\n  runs.push(seq.play());\n  await sleep(300);\n}\nawait Promise.all(runs);\n",
+  "folder": null,
+  "sort": 1700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "sargas-visual-automation": {
+      "example": true
+    }
+  }
+}

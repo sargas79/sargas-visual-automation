@@ -6,7 +6,11 @@ coverage/
 # SVA only references the files of the installed JB2A module at runtime.
 *.webm
 *.webp
+# ...except SVA's own original animations (MIT, made for this module), see assets/README.md.
+!assets/**/*.webm
 *.ogg
+# ...and SVA's own original sounds.
+!assets/**/*.ogg
 *.mp4
 jb2a_patreon/
 JB2A_DnD5e/

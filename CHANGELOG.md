@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **PF2e Force Rain** animations, made for SVA (no JB2A needed for them), in `assets/force-rain/`. The rule pack plays the version that matches the actions spent: a cloud raining force shards on the 5-foot square (1 action), a heavier rain over the 10-foot burst (2 actions), or a cloud that gathers shards that dive into every creature in the burst (3 actions).
+- PF2e spells cast as a fixed-action variant get a synthetic trait `actions:1`, `actions:2` or `actions:3`, so rules can tell the versions of a spell apart (`match.traits`). Placed areas now describe the cast variant of the spell, not the base spell.
+
 ## 0.6.3 - 2026-10-13
 
 ### Fixed

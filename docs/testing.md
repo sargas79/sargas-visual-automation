@@ -172,18 +172,19 @@ Roll everything from the **Player** client unless noted, with the named tokens s
 
 ### 8.2 Spells
 
-| #      | Check                                                                                | Expected result                                                         |
-| ------ | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| 8.2.1  | [ ] **Electric Arc** (basic Reflex save cantrip) on Targets A and B, roll the saves. | Cast on Caster, arc to each target.                                     |
-| 8.2.2  | [ ] **Ray of Frost** (spell attack) vs Target B: hit, miss, crit.                    | Ray from Caster to target; miss lands beside; crit variant.             |
-| 8.2.3  | [ ] **Ignition** (spell attack) melee and ranged.                                    | Appropriate fire animation.                                             |
-| 8.2.4  | [ ] **Force Barrage** with 3 missiles split over Targets A, B, C.                    | **3 projectiles**, one per target, slightly staggered.                  |
-| 8.2.5  | [ ] Save spell: **Fear** or **Heal** used offensively vs undead; roll the saves.     | Effect on each target, per-target outcome respected.                    |
-| 8.2.6  | [ ] **Burst**: Fireball, place the template.                                         | Projectile to the burst center, explosion sized to the 20 ft burst.     |
-| 8.2.7  | [ ] **Cone**: Breathe Fire, place the template in 4 directions.                      | Cone animation (PF2e cone variant) aligned with the template each time. |
-| 8.2.8  | [ ] **Line**: Lightning Bolt.                                                        | Line animation from the caster along the template, full length.         |
-| 8.2.9  | [ ] **Emanation**: an emanation spell/aura around the caster.                        | Centered on the caster, sized to the emanation.                         |
-| 8.2.10 | [ ] Delete the placed template (area) right after placing.                           | The one-shot animation finishes; no error.                              |
+| #      | Check                                                                                        | Expected result                                                                                                                                                                |
+| ------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 8.2.1  | [ ] **Electric Arc** (basic Reflex save cantrip) on Targets A and B, roll the saves.         | Cast on Caster, arc to each target.                                                                                                                                            |
+| 8.2.2  | [ ] **Ray of Frost** (spell attack) vs Target B: hit, miss, crit.                            | Ray from Caster to target; miss lands beside; crit variant.                                                                                                                    |
+| 8.2.3  | [ ] **Ignition** (spell attack) melee and ranged.                                            | Appropriate fire animation.                                                                                                                                                    |
+| 8.2.4  | [ ] **Force Barrage** with 3 missiles split over Targets A, B, C.                            | **3 projectiles**, one per target, slightly staggered.                                                                                                                         |
+| 8.2.5  | [ ] Save spell: **Fear** or **Heal** used offensively vs undead; roll the saves.             | Effect on each target, per-target outcome respected.                                                                                                                           |
+| 8.2.6  | [ ] **Burst**: Fireball, place the template.                                                 | Projectile to the burst center, explosion sized to the 20 ft burst.                                                                                                            |
+| 8.2.7  | [ ] **Cone**: Breathe Fire, place the template in 4 directions.                              | Cone animation (PF2e cone variant) aligned with the template each time.                                                                                                        |
+| 8.2.8  | [ ] **Line**: Lightning Bolt.                                                                | Line animation from the caster along the template, full length.                                                                                                                |
+| 8.2.9  | [ ] **Emanation**: an emanation spell/aura around the caster.                                | Centered on the caster, sized to the emanation.                                                                                                                                |
+| 8.2.10 | [ ] Delete the placed template (area) right after placing.                                   | The one-shot animation finishes; no error.                                                                                                                                     |
+| 8.2.11 | [ ] **Force Rain** cast with 1, 2 and 3 actions, place the area each time, creatures inside. | 1: cloud raining shards on the square; 2: heavier rain over the 10 ft burst; 3: cloud, then shards dive into every creature inside. `explain` shows `actions:N` in the traits. |
 
 ### 8.3 Effects, auras, healing, multi-target
 

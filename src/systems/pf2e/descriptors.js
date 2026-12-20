@@ -166,6 +166,17 @@ function auraArea(item) {
   return null;
 }
 
+/**
+ * Actions spent on a spell, when the item fixes them: `system.time.value` "1", "2" or "3" (a spell cast with a
+ * chosen number of actions is a variant whose overlay sets the time, e.g. Force Rain or Heal). "1 to 3",
+ * "reaction", "free", "10 minutes"... give null.
+ */
+export function castActions(item) {
+  const value = item?.system?.time?.value;
+  const match = /^\s*([1-3])\s*$/.exec(String(value ?? ""));
+  return match ? Number(match[1]) : null;
+}
+
 /** PF2e size codes → size trait. */
 const SIZE_NAMES = { tiny: "tiny", sm: "small", med: "medium", lg: "large", huge: "huge", grg: "gargantuan" };
 
@@ -241,6 +252,9 @@ export function describeItem(item, context = {}) {
       d.isHealing = traits.includes("healing") || (dmg.healing && !dmg.damaging);
       // Synthetic trait: PF2e has no "sustained" trait, but rules may want to match sustained spells.
       if (sys.duration?.sustained && !d.traits.includes("sustained")) d.traits.push("sustained");
+      // Synthetic trait "actions:<n>" so rules can tell a 1-, 2- or 3-action casting apart.
+      const actions = castActions(item);
+      if (actions) d.traits.push(`actions:${actions}`);
       break;
     }
     case "consumable": {

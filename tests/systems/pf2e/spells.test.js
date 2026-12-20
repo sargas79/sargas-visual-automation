@@ -66,6 +66,12 @@ describe("spell descriptors", () => {
     expect(describeItem(spells.sustained()).traits).toContain("sustained");
     expect(describeItem(spells.fireball()).traits).not.toContain("sustained");
   });
+  it("marks the actions a spell variant fixes with a synthetic trait", () => {
+    expect(describeItem(spells.forceRain({ actions: "3" })).traits).toContain("actions:3");
+    expect(describeItem(spells.forceRain({ actions: 2 })).traits).toContain("actions:2");
+    expect(describeItem(spells.forceRain()).traits.some((t) => t.startsWith("actions:"))).toBe(false);
+    expect(describeItem(spells.fireball()).traits.some((t) => t.startsWith("actions:"))).toBe(false);
+  });
 });
 
 describe("spell events", () => {
@@ -207,6 +213,28 @@ describe("areas (v14 Regions)", () => {
     const ev = eventFromRegion(region(spell, { type: "circle", x: 0, y: 0, radius: 100 }));
     expect(ev.descriptors).toMatchObject({ key: "fireball", type: "spell", traits: expect.arrayContaining(["fire"]) });
     expect(eventFromRegion({ flags: {}, shapes: [{ type: "circle" }] })).toBeNull();
+  });
+
+  it("describes the cast variant (overlays) of a spell, not the base spell", () => {
+    const base = spells.forceRain();
+    const variant = spells.forceRain({ actions: "3" });
+    base.loadVariant = vi.fn(() => variant);
+    installCanvas({ actors: [mockActor("hero", { items: [base] })] });
+    const reg = region(base, { type: "circle", x: 500, y: 500, radius: 200 });
+    reg.flags.pf2e.origin.variant = { overlays: ["ov3"] };
+    reg.flags.pf2e.origin.castRank = 5;
+    const ev = eventFromRegion(reg);
+    expect(base.loadVariant).toHaveBeenCalledWith({ overlayIds: ["ov3"], castRank: 5 });
+    expect(ev.descriptors.traits).toContain("actions:3");
+    expect(ev.descriptors.area).toEqual({ shape: AREA_SHAPES.BURST, size: 10 });
+  });
+
+  it("reads the actions from the roll options when the item is gone", () => {
+    const spell = spells.forceRain();
+    installCanvas({ actors: [] });
+    const reg = region(spell, { type: "circle", x: 0, y: 0, radius: 200 });
+    reg.flags.pf2e.origin.rollOptions = ["origin:item:cast:actions:2"];
+    expect(eventFromRegion(reg).descriptors.traits).toContain("actions:2");
   });
 
   it("legacy MeasuredTemplate with PF2e origin", () => {

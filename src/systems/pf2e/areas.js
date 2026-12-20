@@ -167,11 +167,39 @@ export function areaFromTemplate(doc) {
 function resolveOriginItem(origin) {
   const uuid = origin?.uuid;
   if (!uuid || uuid.startsWith("Compendium.") || !globalThis.fromUuidSync) return null;
+  let item;
   try {
-    return globalThis.fromUuidSync(uuid) ?? null;
+    item = globalThis.fromUuidSync(uuid) ?? null;
   } catch {
     return null;
   }
+  return withVariant(item, origin);
+}
+
+/**
+ * The uuid points at the base spell; a variant (1/2/3-action version, set by overlays) lives only in memory.
+ * Rebuild it like ChatMessagePF2e#item does, so the variant's area and actions are described.
+ * VERIFY(pf2e): origin.variant.overlays is set by SpellPF2e#getOriginData for variants and loadVariant takes
+ * { overlayIds, castRank } (src/module/item/spell/document.ts).
+ */
+export function withVariant(item, origin) {
+  const overlayIds = origin?.variant?.overlays;
+  if (!item || !Array.isArray(overlayIds) || !overlayIds.length || typeof item.loadVariant !== "function") return item;
+  try {
+    const castRank = Number(origin.castRank) || undefined;
+    return item.loadVariant({ overlayIds, castRank }) ?? item;
+  } catch {
+    return item;
+  }
+}
+
+/** "actions:<n>" from the item's roll options when the item itself is gone. VERIFY(pf2e): option name. */
+function actionsFromRollOptions(origin) {
+  for (const opt of origin?.rollOptions ?? []) {
+    const match = typeof opt === "string" ? /(?:^|:)(?:cast:)?actions:([1-3])$/.exec(opt) : null;
+    if (match) return Number(match[1]);
+  }
+  return null;
 }
 
 /** Build descriptors for the item that placed an area, or from the flag data if the item is gone. */
@@ -186,6 +214,9 @@ function originDescriptors(origin, pf2eShape, area) {
     system: { traits: { value: origin.traits ?? [] } }
   });
   if (!descriptors.area && pf2eShape && area) descriptors.area = { shape: area.shape, size: area.distance };
+  const actions = actionsFromRollOptions(origin);
+  if (actions && !descriptors.traits.some((t) => t.startsWith("actions:")))
+    descriptors.traits.push(`actions:${actions}`);
   return { item: null, descriptors };
 }
 

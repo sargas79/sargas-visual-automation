@@ -8,7 +8,7 @@
 
 ## Rules
 
-- **Never commit JB2A media** (`.webm`/`.webp`) or JB2A source files. Test fixtures may contain database _paths_, never media.
+- **Never commit JB2A media** (`.webm`/`.webp`) or JB2A source files. Test fixtures may contain database _paths_, never media. SVA's own original animations live in `assets/` (see `assets/README.md`).
 - **No Sequencer or Automated Animations dependency**, not even optional.
 - **Keep the core system-agnostic.** Anything specific to a game system lives in `src/systems/<system-id>/` and talks to the core only through the adapter interface. Code in `src/automation`, `src/engine` and `src/db` must not import from `src/systems`.
 - Target Foundry **v14** APIs (ApplicationV2, `foundry.*` namespaces). Don't use deprecated globals.

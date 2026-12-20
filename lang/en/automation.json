@@ -45,7 +45,8 @@
         "arrivalDelay": "Arrival delay (ms)",
         "moveToken": "Move the token",
         "pickDestination": "Click to pick the destination",
-        "requireSight": "Destination must be in sight"
+        "requireSight": "Destination must be in sight",
+        "persist": "Stay until the area is removed"
       },
       "Teleport": {
         "Pick": "Click the teleport destination (right-click or Escape to cancel).",

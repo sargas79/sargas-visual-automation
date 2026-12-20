@@ -168,6 +168,32 @@ describe("handle()", () => {
     expect(await api.automation.handle({ ...ev, type: "effectRemoved" })).toBe(true);
     expect(effects.end).toHaveBeenCalledWith({ name: "aura:a1:aura-effect" });
   });
+  it("keeps a persistent area animation until its area is removed", async () => {
+    const stored = [];
+    const effects = {
+      list: vi.fn(({ name }) => stored.filter((e) => e.name === name)),
+      end: vi.fn(async ({ name }) => stored.splice(0, stored.length, ...stored.filter((e) => e.name !== name)))
+    };
+    const wall = fakeItem({
+      name: "Wall of Fire",
+      uuid: "Item.wall",
+      flags: flagged({
+        recipe: { version: 1, preset: "area", animation: "modules/x/wall.webm", options: { persist: true } }
+      }),
+      sva: { key: "wall-of-fire", type: "spell" }
+    });
+    const { api } = bootAutomation({ items: [wall], effects });
+    const area = { shape: "line", origin: { x: 0, y: 0 }, distance: 60, documentUuid: "Scene.s.Region.r1" };
+    const ev = { type: "areaPlaced", source: { tokenId: "src", actorId: "a1" }, itemUuid: "Item.wall", area };
+    expect(await api.automation.handle(ev)).toBe(true);
+    const effect = api.playSequence.mock.calls[0][0].steps[0].effect;
+    expect(effect).toMatchObject({ persist: true, name: "area:Scene.s.Region.r1" });
+    stored.push(effect);
+    expect(await api.automation.handle({ ...ev, type: "effectRemoved", effectUuid: "Scene.s.Region.r1" })).toBe(true);
+    expect(effects.end).toHaveBeenCalledWith({ name: "area:Scene.s.Region.r1" });
+    expect(effects.end).not.toHaveBeenCalledWith({ name: "aura:a1:wall-of-fire" });
+  });
+
   it("ends an aura that is only playing locally (not stored yet, or no GM to store it)", async () => {
     const effects = { list: vi.fn(() => []), end: vi.fn(async () => {}) };
     const aura = fakeItem({

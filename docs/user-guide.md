@@ -82,6 +82,8 @@ A recipe picks a **preset** and a JB2A animation:
 
 Recipes can add **stages** (`cast` on the caster, `projectile`, `impact`, `onSource`, `onTarget`) and **per-outcome overrides**: a different animation on a critical hit, a miss that lands beside the target, no impact on a failure, and so on.
 
+`area` recipes can also have **per-shape overrides** (`shapes.line`, `shapes.burst`…: a spell drawn differently as a line and as a ring) and the option **Stay until the area is removed** (`persist`): the animation keeps looping until the placed area is deleted. A direct file with an intro and an outro sets the loop part with `options.loop` (`{ "start": ms, "end": ms }`).
+
 ### GURPS
 
 GURPS Game Aid has no item "activities": attacks, spells and skills are rows of the character sheet, and every roll is a chat card. SVA reads those cards:
@@ -110,6 +112,16 @@ GURPS Game Aid has no item "activities": attacks, spells and skills are rows of 
 - Default rules listen to one of these per action: attack spells and weapons to the attack roll, healing to the healing roll, area spells to the placed template, other spells to the usage card. Don't make a recipe listen to both `cast` and `attack` (or `healing`), or the action animates twice.
 - Concentration drives auras: a rule with the `aura` preset on a concentration spell (Spirit Guardians) starts when you begin concentrating and ends when concentration ends. Effects applied from a card (for example "Blessed") and conditions (`prone`, `frightened`…) are matched by their name / status id with type `effect` / `condition`.
 - **Teleport** spells (Misty Step) move your token themselves: click the destination when asked, and don't also use dnd5e's own **Teleport** button on the card.
+
+### PF2e: Wall of Fire
+
+PF2e's Wall of Fire has no area of its own, so nothing animates until an area is placed from the spell. Add the two shapes to the spell's description (on the character's copy of the spell) as inline area links:
+
+```text
+@Template[type:line|distance:60]{60-foot wall of fire} or @Template[type:ring|distance:10]{10-foot-radius ring of fire}
+```
+
+Click the link on the spell's chat card and place the area: the wall rises along the line or around the ring, burns while the area is on the scene, and dies down when you remove the area. The rule plays SVA's own animation and sound (`assets/wall-of-fire/`), no JB2A needed. The line animation is drawn for a 100 px grid. For creatures that cross the wall or start their turn in it, target them and run the example macro **Wall of Fire Burn**.
 
 ## Sounds
 
@@ -199,7 +211,7 @@ Open it from the **Animation browser** button in the module settings (and in the
 
 ## Example macros
 
-The compendium **SVA Example Macros** contains 17 ready-to-use macros that show what the [macro API](api.md) can do: projectiles and thrown weapons, flasks and bombs, melee attacks, toggleable auras and shields, a spike trap and a fireball. Import them (right-click the compendium → Import All) and read each macro's header comment for what to select or target. They work without Sequencer. See [Example macros](macros.md) for the full list.
+The compendium **SVA Example Macros** contains 18 ready-to-use macros that show what the [macro API](api.md) can do: projectiles and thrown weapons, flasks and bombs, melee attacks, toggleable auras and shields, a spike trap, a fireball and Wall of Fire burns. Import them (right-click the compendium → Import All) and read each macro's header comment for what to select or target. They work without Sequencer. See [Example macros](macros.md) for the full list.
 
 ## Settings
 

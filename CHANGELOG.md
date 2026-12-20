@@ -4,6 +4,10 @@
 
 ### Added
 
+- **PF2e Wall of Fire** animations and sounds, made for SVA, in `assets/wall-of-fire/`. When the spell's area is placed, the wall rises along the line or around the ring, keeps burning while the area is on the scene, and dies down when the area is removed. The user guide shows the two inline area links to add to the spell, because PF2e's Wall of Fire has no area of its own.
+- Example macro **Wall of Fire Burn**: flames and a sizzle on every targeted creature. It needs no JB2A module.
+- `area` recipes: **per-shape overrides** (`shapes.line`, `shapes.burst`…) and the option `persist`, which keeps the area's animation until the placed area is removed.
+- Persistent effects can set their own **loop segment** (`loop: { start, end }` in ms, builder `.loop(start, end)`), so a direct file can have an intro, a loop and an outro like JB2A's markers.
 - **PF2e Force Rain** animations, made for SVA (no JB2A needed for them), in `assets/force-rain/`. The rule pack plays the version that matches the actions spent: a cloud raining force shards on the 5-foot square (1 action), a heavier rain over the 10-foot burst (2 actions), or a cloud that gathers shards that dive into every creature in the burst (3 actions).
 - **Fireball** animations and sounds made for SVA, in `assets/fireball/`: a 2-second burst, a flying fireball in 15, 30, 60 and 90 ft versions, and launch and explosion sounds.
 - Example macro **Fireball** (compendium SVA Example Macros): a fireball flies to each target and bursts over 20 ft. It needs no JB2A module.
@@ -11,6 +15,7 @@
 
 ### Changed
 
+- PF2e **Wall of Fire** plays SVA's own wall and ignition sound instead of JB2A's wall and a SoundFx Library sound.
 - PF2e **Fireball** plays SVA's own burst and explosion sound instead of JB2A's explosion and a SoundFx Library sound, so it animates without JB2A. Its unused projectile stage (the area preset never played it) is removed.
 
 ## 0.6.3 - 2026-10-13

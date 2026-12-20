@@ -19,6 +19,7 @@ import {
   getStage,
   isMiss,
   makeEffect,
+  merge,
   project,
   recipeForOutcome,
   tokenAnchor
@@ -45,6 +46,18 @@ export function auraName(event) {
   const owner = event?.source?.actorId ?? event?.source?.tokenId ?? "unknown";
   const key = event?.descriptors?.key ?? "item";
   return `aura:${owner}:${key}`;
+}
+
+/** Name of the persistent effect an area recipe with `options.persist` creates for a placed area, or null. */
+export function areaName(event) {
+  const uuid = event?.area?.documentUuid;
+  return uuid ? `area:${uuid}` : null;
+}
+
+/** The recipe with its `shapes` override for this area shape merged in (`shapes` dropped). */
+export function recipeForShape(recipe, shape) {
+  const { shapes, ...base } = recipe;
+  return shapes?.[shape] ? merge(base, shapes[shape]) : base;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -197,9 +210,11 @@ function areaGeometry(ctx, opts) {
 
 function buildArea(ctx) {
   const { event, sourceId, grid } = ctx;
-  const recipe = recipeForOutcome(ctx.recipe, event.outcome);
+  // The shape picks its override (e.g. a wall drawn differently as a line and as a ring) before the outcome's.
+  const geo = areaGeometry(ctx, ctx.recipe.options ?? {});
+  const shaped = recipeForShape(ctx.recipe, geo.shape);
+  const recipe = recipeForOutcome(shaped, event.outcome);
   const opts = recipe.options ?? {};
-  const geo = areaGeometry(ctx, opts);
   const scale = opts.scale ?? 1;
   const firstTarget = ctx.targets[0]?.tokenId ?? null;
   const squares = geo.distance / grid.distance;
@@ -233,10 +248,13 @@ function buildArea(ctx) {
       if (anchor) extra = { atLocation: anchor, size: { width: side, height: side, gridUnits: true } };
     }
   }
+  // `persist`: the area's animation stays (its loop repeats) until the placed area is removed.
+  const name = opts.persist && event.type === EVENT_TYPES.AREA_PLACED ? areaName(event) : null;
+  if (extra && name) Object.assign(extra, { persist: true, name });
   const main = extra && recipe.animation ? [makeEffect(recipe.animation, opts, { ...extra, essential: true })] : [];
   const stagger = opts.stagger ?? 50;
   const post = ctx.targets.flatMap((t, i) =>
-    targetSteps(recipeForOutcome(ctx.recipe, t.outcome ?? event.outcome), t.tokenId, i * stagger)
+    targetSteps(recipeForOutcome(shaped, t.outcome ?? event.outcome), t.tokenId, i * stagger)
   );
   return assemble(preSteps(recipe, sourceId), main, post, opts.impactOffset ?? -500);
 }
@@ -349,7 +367,8 @@ const DEFINITIONS = {
     options: {
       ...COMMON_OPTIONS,
       shape: { type: "select", default: AREA_SHAPES.BURST, choices: Object.values(AREA_SHAPES) },
-      size: { type: "number", default: null, min: 0, step: 5 }
+      size: { type: "number", default: null, min: 0, step: 5 },
+      persist: { type: "boolean", default: false }
     },
     build: buildArea
   },

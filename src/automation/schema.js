@@ -9,11 +9,12 @@
  *   options?: {…},
  *   stages?: { cast?, projectile?, impact?, onSource?, onTarget? },   // { animation, options } | null (disabled)
  *   outcomes?: { criticalSuccess?, success?, failure?, criticalFailure? }, // partial recipe overrides
+ *   shapes?: { burst?, cone?, line?, emanation?, square? },               // area preset: overrides per area shape
  *   sound?: { file, volume?, delay? },
  *   triggers?: EVENT_TYPES[]
  * }
  */
-import { EVENT_TYPES, OUTCOMES } from "../shared/events.js";
+import { AREA_SHAPES, EVENT_TYPES, OUTCOMES } from "../shared/events.js";
 
 export const RECIPE_VERSION = 1;
 export const RULEPACK_VERSION = 1;
@@ -56,10 +57,12 @@ const RECIPE_KEYS = new Set([
   "options",
   "stages",
   "outcomes",
+  "shapes",
   "sound",
   "triggers",
   "label"
 ]);
+const SHAPE_KEYS = new Set(Object.values(AREA_SHAPES));
 const OVERRIDE_KEYS = new Set(["animation", "options", "stages", "sound"]);
 const EVENT_TYPE_VALUES = new Set(Object.values(EVENT_TYPES));
 
@@ -174,6 +177,22 @@ export function validateRecipe(recipe) {
         if (!OUTCOME_KEYS.includes(key))
           errors.push(`outcomes.${key} is not a known outcome (${OUTCOME_KEYS.join(", ")})`);
         else if (!isPlainObject(override)) errors.push(`outcomes.${key} must be an object`);
+        else {
+          for (const k of Object.keys(override))
+            if (!OVERRIDE_KEYS.has(k)) errors.push(`${path}${k} cannot be overridden`);
+          validateParts(override, path, errors);
+        }
+      }
+    }
+  }
+  if (recipe.shapes !== undefined) {
+    if (!isPlainObject(recipe.shapes)) errors.push("shapes must be an object");
+    else {
+      for (const [key, override] of Object.entries(recipe.shapes)) {
+        const path = `shapes.${key}.`;
+        if (!SHAPE_KEYS.has(key))
+          errors.push(`shapes.${key} is not a known area shape (${[...SHAPE_KEYS].join(", ")})`);
+        else if (!isPlainObject(override)) errors.push(`shapes.${key} must be an object`);
         else {
           for (const k of Object.keys(override))
             if (!OVERRIDE_KEYS.has(k)) errors.push(`${path}${k} cannot be overridden`);

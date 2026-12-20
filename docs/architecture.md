@@ -88,7 +88,7 @@ EffectHandle = { id, descriptor, finished: Promise<void>, end(opts) }
 - `file` is resolved through `api.db.resolve` (use `distance` when `stretchTo` is set). A value containing `/` is used as a direct URL.
 - Anchors: `{tokenId}` refers to a token on the current scene, `{x, y}` to canvas pixels, and `offset` adds pixels.
 - Skip an effect (resolve immediately with an already-finished handle) when `effect.sceneId` / the sequence's scene is not the viewed scene, or when `users` doesn't include `game.user.id`.
-- `persist: true` loops forever (intro → `_markers.loop` → outro on end) until `end()`.
+- `persist: true` loops forever (intro → `_markers.loop` → outro on end) until `end()`. The effect's own `loop: { start, end }` (video ms) takes the place of the markers, so direct URLs can have an intro and an outro too.
 - Tear everything down on `canvasTearDown`. `finished` resolves when the effect is removed for any reason.
 
 ## Sequence, persistence, net (#17, #18, #21, #22)
@@ -100,7 +100,7 @@ api.sequence()                         // → SequenceBuilder
      .scale(n).scaleToObject(n).size(w, h, {gridUnits}).rotate(deg).mirrorX().mirrorY().opacity(n).tint(hex)
      .fadeIn(ms, {ease}).fadeOut(ms, {ease}).scaleIn(v, ms, {ease}).scaleOut(v, ms, {ease})
      .duration(ms).playbackRate(r).startTime(ms).endTime(ms).delay(ms).layer(name).zIndex(n)
-     .missed(bool).returnTrip(bool).persist(bool).essential(bool).name(tag).forUsers(ids)
+     .missed(bool).returnTrip(bool).persist(bool).loop(startMs, endMs).essential(bool).name(tag).forUsers(ids)
      .waitUntilFinished(offsetMs = 0)
   .wait(ms)
   .sound(file, { volume, delay })
@@ -153,6 +153,7 @@ Recipe = {
   options: { … },                 // preset-specific (color, scale, layer, …)
   stages?: { cast?, projectile?, impact?, onSource?, onTarget? },  // each: { animation, options }
   outcomes?: { criticalSuccess?, success?, failure?, criticalFailure? }, // partial Recipe overrides
+  shapes?: { burst?, cone?, line?, emanation?, square? },           // area preset: overrides per area shape
   sound?: { file, volume, delay },
   triggers?: ["attack", "damage", "cast", "save", "healing", "areaPlaced", "effectApplied"] // default per preset
 }
@@ -160,7 +161,7 @@ Rule = { id, label, enabled, priority, match: { key?, name?, regex?, type?, trai
 RulePack (rules/<system>.json) = { system, version: 1, rules: Rule[] }
 ```
 
-Persistent recipes (`aura`) name their effect `aura:<actorId>:<itemKey>` (the actor carrying the effect) and are only persistent on `effectApplied` / `areaPlaced`, the events that have a matching `effectRemoved`. On a `cast` the aura plays once (or for `options.duration`).
+Persistent recipes (`aura`) name their effect `aura:<actorId>:<itemKey>` (the actor carrying the effect) and are only persistent on `effectApplied` / `areaPlaced`, the events that have a matching `effectRemoved`. On a `cast` the aura plays once (or for `options.duration`). An `area` recipe with `options.persist` names its effect `area:<areaDocumentUuid>` on `areaPlaced` and ends it when that area is removed.
 
 ## PF2e adapter (#29–#34)
 

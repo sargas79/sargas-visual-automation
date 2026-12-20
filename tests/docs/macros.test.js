@@ -115,8 +115,8 @@ async function runMacro(command, targets) {
 }
 
 describe("example macros compendium", () => {
-  it("has the 17 example macros", () => {
-    expect(docs).toHaveLength(17);
+  it("has the 18 example macros", () => {
+    expect(docs).toHaveLength(18);
   });
 
   it.each(docs)("$file is a valid Macro document", ({ doc }) => {

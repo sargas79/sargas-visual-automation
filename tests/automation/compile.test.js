@@ -188,6 +188,34 @@ describe("compile: area", () => {
     expect(seq.steps[0].waitUntilFinished).toBe(-500);
     expect(seq.steps[1].effect.atLocation).toEqual({ tokenId: "a" });
   });
+
+  it("picks the override of the placed area's shape", () => {
+    const wall = {
+      ...recipe,
+      animation: "modules/x/wall_line.webm",
+      options: { opacity: 0.9 },
+      shapes: { burst: { animation: "modules/x/wall_ring.webm", options: { scale: 1.75 } } }
+    };
+    const ring = one(wall, areaEvent({ shape: "burst", origin: { x: 500, y: 300 }, distance: 10 }));
+    expect(effects(ring)[0]).toMatchObject({
+      file: "modules/x/wall_ring.webm",
+      opacity: 0.9,
+      size: { width: 7, height: 7, gridUnits: true }
+    });
+    const line = one(wall, areaEvent({ shape: "line", origin: { x: 100, y: 100 }, direction: 0, distance: 60 }));
+    expect(effects(line)[0]).toMatchObject({ file: "modules/x/wall_line.webm", stretchTo: { x: 1300, y: 100 } });
+  });
+
+  it("persists a placed area's animation under the area's name, with its loop segment", () => {
+    const wall = { ...recipe, options: { persist: true, loop: { start: 1200, end: 5200 } } };
+    const area = { shape: "line", origin: { x: 0, y: 0 }, distance: 30, documentUuid: "Scene.s.Region.r1" };
+    const [main] = effects(one(wall, areaEvent(area)));
+    expect(main).toMatchObject({ persist: true, name: "area:Scene.s.Region.r1", loop: { start: 1200, end: 5200 } });
+    const cast = effects(one(wall, ev({ type: EVENT_TYPES.CAST, targets: [], area })))[0];
+    expect(cast.persist).toBeUndefined();
+    const unnamed = effects(one(wall, areaEvent({ ...area, documentUuid: undefined })))[0];
+    expect(unnamed.persist).toBeUndefined();
+  });
 });
 
 describe("compile: aura", () => {

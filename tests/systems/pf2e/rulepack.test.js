@@ -50,6 +50,7 @@ function animations(recipe) {
   const list = [recipe.animation];
   for (const s of Object.values(recipe.stages ?? {})) list.push(s.animation);
   for (const o of Object.values(recipe.outcomes ?? {})) list.push(...animations({ animation: o.animation, ...o }));
+  for (const o of Object.values(recipe.shapes ?? {})) list.push(...animations(o));
   return list.filter(Boolean);
 }
 

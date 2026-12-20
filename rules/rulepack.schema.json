@@ -138,6 +138,18 @@
             "criticalMiss": { "$ref": "#/$defs/override" }
           }
         },
+        "shapes": {
+          "type": "object",
+          "description": "Area preset: overrides for the shape of the placed area (applied before outcomes).",
+          "additionalProperties": false,
+          "properties": {
+            "burst": { "$ref": "#/$defs/override" },
+            "cone": { "$ref": "#/$defs/override" },
+            "line": { "$ref": "#/$defs/override" },
+            "emanation": { "$ref": "#/$defs/override" },
+            "square": { "$ref": "#/$defs/override" }
+          }
+        },
         "sound": { "$ref": "#/$defs/sound" },
         "triggers": {
           "type": "array",

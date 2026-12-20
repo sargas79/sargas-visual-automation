@@ -52,7 +52,8 @@ const PASSTHROUGH = [
   "mirrorX",
   "mirrorY",
   "rotation",
-  "duration"
+  "duration",
+  "loop"
 ];
 
 /**

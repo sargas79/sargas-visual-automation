@@ -1,6 +1,6 @@
 # Example macros
 
-SVA ships a compendium, **SVA Example Macros** (`sargas-visual-automation.sva-macros`), with 17 macros written against the [SVA macro API](api.md). They cover the same use cases as the example macros bundled with JB2A for Sequencer, but they are **original code**: they need neither Sequencer nor Tagger, and they add a few things (toggles saved in the scene, SHIFT for a miss, elemental and colour options).
+SVA ships a compendium, **SVA Example Macros** (`sargas-visual-automation.sva-macros`), with 18 macros written against the [SVA macro API](api.md). They cover the same use cases as the example macros bundled with JB2A for Sequencer, but they are **original code**: they need neither Sequencer nor Tagger, and they add a few things (toggles saved in the scene, SHIFT for a miss, elemental and colour options).
 
 Import them with right-click on the compendium → **Import All Content**, then read the header comment of each macro. Each macro has a short configuration block at the top (colours, variants, scale).
 
@@ -23,8 +23,9 @@ Import them with right-click on the compendium → **Import All Content**, then 
 | Energy Strands Toggle      | Selected tokens                             | Two-layer energy strands in 10 colours.                                                            |
 | Weapon Throw and Return    | Thrower selected, targets                   | Dagger or hammer thrown at each target and back. SHIFT = miss.                                     |
 | Fireball                   | Caster selected, targets                    | Fireball flies to each target and bursts over 20 ft, with launch and explosion sounds.             |
+| Wall of Fire Burn          | Targets                                     | Flames flare up on each target with a sizzle (PF2e Wall of Fire damage).                           |
 
-Most of these use animations from the **JB2A Patreon** collection. With the free JB2A module, some files don't exist and SVA logs a "path not found" warning instead of playing them. **Fireball** uses SVA's own animations and sounds (`assets/fireball/`), so it works without any JB2A module.
+Most of these use animations from the **JB2A Patreon** collection. With the free JB2A module, some files don't exist and SVA logs a "path not found" warning instead of playing them. **Fireball** and **Wall of Fire Burn** use SVA's own animations and sounds (`assets/fireball/`, `assets/wall-of-fire/`), so they work without any JB2A module.
 
 ## Persistent toggles
 

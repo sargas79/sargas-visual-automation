@@ -1,0 +1,19 @@
+{
+  "_id": "svaExample000018",
+  "_key": "!macros!svaExample000018",
+  "name": "Wall of Fire Burn",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/svg/fire.svg",
+  "command": "/**\n * SVA example: Wall of Fire Burn\n * Flames flare up on every targeted creature with a sizzle: for a creature that crosses the wall or starts its turn\n * in it. Uses SVA's own Wall of Fire animation and sound (assets/wall-of-fire/): no JB2A needed.\n * The wall itself plays from the PF2e rule pack when its area is placed, and stays until the area is removed.\n *\n * Usage: target the creatures that burn, run.\n * Requires: Sargas Visual Automation. No Sequencer needed.\n */\nconst SVA = game.modules.get(\"sargas-visual-automation\")?.api;\nif (!SVA?.ready) return ui.notifications.error(\"Sargas Visual Automation is not ready.\");\n\nconst DIR = \"modules/sargas-visual-automation/assets/wall-of-fire\";\nconst VOLUME = 0.7;\nconst SCALE = 2.5; // the token fills the middle 40% of the burn clip\n\nconst targets = [...game.user.targets];\nif (!targets.length) return ui.notifications.warn(\"Target the creatures that burn.\");\nconst sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nconst runs = [];\nfor (const target of targets) {\n  const seq = SVA.sequence();\n  seq.sound(`${DIR}/wall-of-fire_burn.ogg`, { volume: VOLUME });\n  seq.effect().file(`${DIR}/wall-of-fire_burn.webm`).atLocation(target).scaleToObject(SCALE);\n  runs.push(seq.play());\n  await sleep(120);\n}\nawait Promise.all(runs);\n",
+  "folder": null,
+  "sort": 1800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "sargas-visual-automation": {
+      "example": true
+    }
+  }
+}

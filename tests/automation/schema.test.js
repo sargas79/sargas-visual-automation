@@ -53,6 +53,14 @@ describe("recipe schema", () => {
     expect(errors.join("\n")).toMatch(/animation is required/);
   });
 
+  it("validates per-shape overrides", () => {
+    expect(validateRecipe({ ...valid, shapes: { line: { animation: "modules/x/line.webm" } } })).toEqual([]);
+    const errors = validateRecipe({ ...valid, shapes: { ring: {}, burst: { preset: "aura", options: 3 } } }).join("\n");
+    expect(errors).toMatch(/shapes\.ring is not a known area shape/);
+    expect(errors).toMatch(/shapes\.burst\.preset cannot be overridden/);
+    expect(errors).toMatch(/shapes\.burst\.options must be an object/);
+  });
+
   it("normalizes outcome aliases", () => {
     const r = normalizeRecipe({ ...valid, outcomes: { hit: {}, miss: {}, crit: {}, fumble: {} } });
     expect(Object.keys(r.outcomes).sort()).toEqual(["criticalFailure", "criticalSuccess", "failure", "success"]);

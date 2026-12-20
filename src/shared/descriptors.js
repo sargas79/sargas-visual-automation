@@ -52,6 +52,8 @@ export const LAYERS = Object.freeze({
  * @property {string} [layer]            One of LAYERS, default ABOVE_TOKENS.
  * @property {number} [zIndex]
  * @property {boolean} [persist]         Keep until ended (loops using JB2A `_markers`). Stored in scene flags by the effects manager.
+ * @property {{start: number, end: number}} [loop] Persistent effects: video ms of the loop segment, in place of
+ *                                      the file's JB2A markers (direct URLs have none). Intro before, outro after it.
  * @property {string} [name]             Tag used to find / end effects ("aura:<actorId>:<key>").
  * @property {string[]} [users]          Only these user ids see it (empty = everyone).
  * @property {string} [sceneId]          Defaults to the sequence scene.

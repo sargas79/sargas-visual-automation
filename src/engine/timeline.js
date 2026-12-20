@@ -50,7 +50,8 @@ export function loopSegment(markers, playStart, playEnd) {
 /**
  * @param {import("../shared/descriptors.js").EffectDescriptor} effect
  * @param {number} videoDuration  Length of the file in ms (0 for images).
- * @param {object|null} [markers] ResolvedFile.markers (used for persistent effects).
+ * @param {object|null} [markers] ResolvedFile.markers (used for persistent effects). The effect's own `loop`
+ *   ({start, end} video ms) takes their place, so a direct URL can have an intro, a loop and an outro too.
  * @returns {Timeline}
  */
 export function computeTimeline(effect, videoDuration, markers = null) {
@@ -79,7 +80,7 @@ export function computeTimeline(effect, videoDuration, markers = null) {
   const playEnd = clamp(videoDuration - (effect.endTime ?? 0), playStart, videoDuration);
   const segment = (playEnd - playStart) / rate;
   const leg = persist ? Infinity : (forced ?? segment);
-  const loop = persist ? loopSegment(markers, playStart, playEnd) : null;
+  const loop = persist ? loopSegment(effect.loop ? { loop: effect.loop } : markers, playStart, playEnd) : null;
   const repeat = !loop && (persist || leg > segment + VIDEO_EPSILON);
   return {
     isStatic,

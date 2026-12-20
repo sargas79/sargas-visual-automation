@@ -1204,7 +1204,7 @@
     },
     {
       "id": "spell-wall-of-fire",
-      "label": "Wall of Fire",
+      "label": "Wall of Fire (line or ring, until the area is removed)",
       "enabled": true,
       "priority": 100,
       "match": {
@@ -1214,11 +1214,22 @@
       "recipe": {
         "version": 1,
         "preset": "area",
-        "animation": "jb2a.wall_of_fire.300x100.yellow",
-        "options": {},
+        "animation": "modules/sargas-visual-automation/assets/wall-of-fire/wall-of-fire_line60.webm",
+        "options": {
+          "persist": true,
+          "loop": { "start": 1200, "end": 5200 }
+        },
+        "shapes": {
+          "burst": {
+            "animation": "modules/sargas-visual-automation/assets/wall-of-fire/wall-of-fire_ring.webm",
+            "options": {
+              "scale": 1.75
+            }
+          }
+        },
         "triggers": ["areaPlaced"],
         "sound": {
-          "file": "modules/soundfxlibrary/Combat/Single/Spell%20Impact/spell-impact-5.mp3",
+          "file": "modules/sargas-visual-automation/assets/wall-of-fire/wall-of-fire_ignite.ogg",
           "volume": 0.6
         }
       }

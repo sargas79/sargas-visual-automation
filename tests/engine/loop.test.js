@@ -22,6 +22,12 @@ describe("persistent timeline with markers", () => {
     expect(computeTimeline({}, 4000, markers).loop).toBeNull();
     expect(computeTimeline({ persist: true }, 4000).repeat).toBe(true);
   });
+  it("takes the effect's own loop segment (direct URLs have no markers), in place of the file's", () => {
+    const own = { persist: true, loop: { start: 1200, end: 5200 } };
+    expect(computeTimeline(own, 6500)).toMatchObject({ loop: { start: 1200, end: 5200 }, repeat: false });
+    expect(computeTimeline(own, 6500, markers).loop).toEqual({ start: 1200, end: 5200 });
+    expect(computeTimeline({ loop: own.loop }, 6500).loop).toBeNull();
+  });
   it("plays the intro, loops the segment, and lets the outro play once ending", () => {
     expect(videoStep(t, 500)).toBeNull();
     expect(videoStep(t, 2000)).toBeNull();

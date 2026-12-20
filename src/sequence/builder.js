@@ -134,6 +134,11 @@ export class EffectBuilder {
   persist(value = true) {
     return this._set("persist", !!value);
   }
+  /** Persistent effects: loop only this part of the video (ms); what comes before plays once as an intro and what
+   *  comes after plays as an outro when the effect ends. Without it the whole clip loops (or the JB2A markers). */
+  loop(start, end) {
+    return this._set("loop", { start, end });
+  }
   /** Reduced motion: true always keeps this effect, false skips it, null clears it (fallback heuristic). */
   essential(value = true) {
     return this._set("essential", value === null ? undefined : !!value);

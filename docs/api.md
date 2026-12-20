@@ -123,6 +123,7 @@ Setters mirror the fields of an `EffectDescriptor` (see `src/shared/descriptors.
 | `.missed(bool)`                                    | Land beside the target instead of on it (with `stretchTo`).                                                                                                                               |
 | `.returnTrip(bool)`                                | After a stretched effect, play it back to the source (thrown weapons).                                                                                                                    |
 | `.persist(bool)`                                   | Keep until ended. Loops using JB2A's `_markers` (intro → loop → outro on end) and is [stored in the scene](#svaeffects---persistent-effects).                                             |
+| `.loop(startMs, endMs)`                            | With `persist`: loop only this part of the video; the part before plays once as an intro, the part after as an outro on end. For direct files (no JB2A `_markers`).                       |
 | `.essential(bool = true)`                          | Reduced motion: `true` always plays it unchanged, `false` skips it; `null` clears it. Unset effects use the fallback (skip `screen` layer, drop `returnTrip`/`scaleIn`/`scaleOut`).       |
 | `.name(tag)`                                       | Tag used to find and end effects.                                                                                                                                                         |
 | `.forUsers(ids)`                                   | Only these user ids see it (empty = everyone).                                                                                                                                            |
@@ -226,7 +227,7 @@ await SVA.effects.end({ id, name, sceneId }); // remove matching flags and end t
 await SVA.effects.endAll({ sceneId });
 ```
 
-- Ending a persistent effect plays its outro (the part after `_markers.loop`) or its `fadeOut`.
+- Ending a persistent effect plays its outro (the part after `_markers.loop` or `.loop()`) or its `fadeOut`.
 - Deleting a token ends every persistent effect anchored or attached to it.
 - A player may replace or remove the stored effects they created, and remove the auras of actors they own. Only a GM can call `endAll`.
 - Automation names aura effects `aura:<actorId>:<itemKey>`; avoid that prefix in your macros.

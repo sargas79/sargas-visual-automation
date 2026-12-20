@@ -16,7 +16,7 @@ import { EVENT_TYPES, OUTCOMES, createAutomationEvent } from "../shared/events.j
 import { compile } from "./compile.js";
 import { fallbackRecipe } from "./fallback.js";
 import { findRule } from "./matcher.js";
-import { PRESETS, auraName, defaultTriggers } from "./presets.js";
+import { PRESETS, areaName, auraName, defaultTriggers } from "./presets.js";
 import { checkRecipe, normalizeRecipe } from "./schema.js";
 import { createTeleport } from "./teleport.js";
 
@@ -262,13 +262,18 @@ export function createAutomation(api, rules) {
     }
   }
 
+  /** End the persistent effects started from this item: its aura, and the area animation of a removed area. */
   async function endAura(event) {
-    const name = auraName(event);
     if (!api.effects?.end) return false;
-    if (api.effects.list && !effectExists(name)) return false;
-    log.debug(`Ending ${name}`);
-    await api.effects.end({ name });
-    return true;
+    const names = [auraName(event), areaName(event)].filter(Boolean);
+    let ended = false;
+    for (const name of names) {
+      if (api.effects.list && !effectExists(name)) continue;
+      log.debug(`Ending ${name}`);
+      await api.effects.end({ name });
+      ended = true;
+    }
+    return ended;
   }
 
   const teleport = createTeleport(api, { playAll });

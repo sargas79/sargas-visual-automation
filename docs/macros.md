@@ -1,6 +1,6 @@
 # Example macros
 
-SVA ships a compendium, **SVA Example Macros** (`sargas-visual-automation.sva-macros`), with 16 macros written against the [SVA macro API](api.md). They cover the same use cases as the example macros bundled with JB2A for Sequencer, but they are **original code**: they need neither Sequencer nor Tagger, and they add a few things (toggles saved in the scene, SHIFT for a miss, elemental and colour options).
+SVA ships a compendium, **SVA Example Macros** (`sargas-visual-automation.sva-macros`), with 17 macros written against the [SVA macro API](api.md). They cover the same use cases as the example macros bundled with JB2A for Sequencer, but they are **original code**: they need neither Sequencer nor Tagger, and they add a few things (toggles saved in the scene, SHIFT for a miss, elemental and colour options).
 
 Import them with right-click on the compendium → **Import All Content**, then read the header comment of each macro. Each macro has a short configuration block at the top (colours, variants, scale).
 
@@ -22,8 +22,9 @@ Import them with right-click on the compendium → **Import All Content**, then 
 | Dodecahedron Toggle        | Selected tokens                             | Two-layer rotating dodecahedron (star, rune or skull).                                             |
 | Energy Strands Toggle      | Selected tokens                             | Two-layer energy strands in 10 colours.                                                            |
 | Weapon Throw and Return    | Thrower selected, targets                   | Dagger or hammer thrown at each target and back. SHIFT = miss.                                     |
+| Fireball                   | Caster selected, targets                    | Fireball flies to each target and bursts over 20 ft, with launch and explosion sounds.             |
 
-Most of these use animations from the **JB2A Patreon** collection. With the free JB2A module, some files don't exist and SVA logs a "path not found" warning instead of playing them.
+Most of these use animations from the **JB2A Patreon** collection. With the free JB2A module, some files don't exist and SVA logs a "path not found" warning instead of playing them. **Fireball** uses SVA's own animations and sounds (`assets/fireball/`), so it works without any JB2A module.
 
 ## Persistent toggles
 
@@ -33,7 +34,7 @@ The toggle macros create **persistent** effects (`.persist(true).name(...)`). Th
 
 The macro sources are JSON documents in `packs-src/sva-macros/` (the macro code is the `command` field). `npm run build:packs` (also run by `npm run build`) compiles them into the LevelDB pack `packs/sva-macros/` with `@foundryvtt/foundryvtt-cli`. `tests/docs/macros.test.js` checks that every macro is a valid document, uses only SVA's documented API, and runs against a mocked SVA.
 
-Use only real JB2A database paths (check them in the animation browser) and never copy code from JB2A's own macros: they are licensed CC BY-NC-SA.
+Use only real JB2A database paths (check them in the animation browser) or SVA's own files in `assets/` and never copy code from JB2A's own macros: they are licensed CC BY-NC-SA.
 
 ## Credits
 

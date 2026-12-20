@@ -11,7 +11,7 @@ A [Foundry VTT](https://foundryvtt.com) module that plays and automates [JB2A](h
 - **Animation overview:** for any character, see which JB2A animation every spell, strike, action and effect plays, and why. Preview it, or change it with a few clicks.
 - **Animation browser:** search and preview all JB2A animations (thumbnails, hover preview), play one on a token, or pick one for an item.
 - **Rules:** set animations per item, with world-wide rules (by name, trait, weapon group, base weapon…), or rely on the built-in defaults of each game system.
-- **Macro API:** `SVA.sequence()` builds your own animations (projectiles, auras, traps). An **SVA Example Macros** compendium ships 16 ready-made ones.
+- **Macro API:** `SVA.sequence()` builds your own animations (projectiles, auras, traps). An **SVA Example Macros** compendium ships 17 ready-made ones.
 - **Multiplayer:** animations are synced to every client. Persistent effects survive a reload. Per-player options to disable animations, reduce motion or set the volume.
 
 ## Requirements
@@ -56,7 +56,7 @@ The [user guide](docs/user-guide.md) covers all of it, plus settings and trouble
 
 - [User guide](docs/user-guide.md): installation, the animation overview, configuring items, rules manager, settings, troubleshooting
 - [Macro & module API](docs/api.md): `SVA.sequence()`, `SVA.effects`, `SVA.db`, `SVA.engine`, `SVA.automation`, hooks
-- [Example macros](docs/macros.md): the 16 macros of the SVA Example Macros compendium
+- [Example macros](docs/macros.md): the 17 macros of the SVA Example Macros compendium
 - [Adapter guide](docs/adapter-guide.md): adding support for another game system
 - [Manual QA checklist](docs/testing.md): in-Foundry test script for releases
 - [Architecture & contracts](docs/architecture.md): for contributors

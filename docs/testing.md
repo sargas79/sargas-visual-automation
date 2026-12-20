@@ -179,7 +179,7 @@ Roll everything from the **Player** client unless noted, with the named tokens s
 | 8.2.3  | [ ] **Ignition** (spell attack) melee and ranged.                                            | Appropriate fire animation.                                                                                                                                                    |
 | 8.2.4  | [ ] **Force Barrage** with 3 missiles split over Targets A, B, C.                            | **3 projectiles**, one per target, slightly staggered.                                                                                                                         |
 | 8.2.5  | [ ] Save spell: **Fear** or **Heal** used offensively vs undead; roll the saves.             | Effect on each target, per-target outcome respected.                                                                                                                           |
-| 8.2.6  | [ ] **Burst**: Fireball, place the template.                                                 | Projectile to the burst center, explosion sized to the 20 ft burst.                                                                                                            |
+| 8.2.6  | [ ] **Burst**: Fireball, place the template.                                                 | SVA's own fireball burst (no JB2A file) sized to the 20 ft burst, with its explosion sound.                                                                                    |
 | 8.2.7  | [ ] **Cone**: Breathe Fire, place the template in 4 directions.                              | Cone animation (PF2e cone variant) aligned with the template each time.                                                                                                        |
 | 8.2.8  | [ ] **Line**: Lightning Bolt.                                                                | Line animation from the caster along the template, full length.                                                                                                                |
 | 8.2.9  | [ ] **Emanation**: an emanation spell/aura around the caster.                                | Centered on the caster, sized to the emanation.                                                                                                                                |
@@ -243,25 +243,26 @@ Roll everything from the **Player** client unless noted, with the named tokens s
 
 Open the compendium **SVA Example Macros** and import all macros. For each macro, read the header comment for what to select/target.
 
-| #     | Macro                                                    | Expected result                                                                                    |
-| ----- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 10.1  | [ ] Spike Trap (10 ft)                                   | Select the tile: first run springs the trap and leaves the deployed spikes; second run re-arms it. |
-| 10.2  | [ ] Melee Attack (Advanced)                              | Swing (with trail and impact) on each target; switches to a thrown weapon beyond reach.            |
-| 10.3  | [ ] Launched Missile                                     | Smoke puff at the launcher, missile, explosion and ground crack on each target.                    |
-| 10.4  | [ ] Flask Throw                                          | Flask, glass shatter and icy burst on each target.                                                 |
-| 10.5  | [ ] Bless Toggle                                         | Intro then looping bless on each target; run again to end it.                                      |
-| 10.6  | [ ] Whirl Toggle                                         | Intro, loop, and outro when toggled off.                                                           |
-| 10.7  | [ ] Vortex Toggle                                        | Same as Whirl with the vortex.                                                                     |
-| 10.8  | [ ] Magic Circle Toggle                                  | Persistent magic circle under the token; toggles off.                                              |
-| 10.9  | [ ] Shield Toggle                                        | Persistent shield attached to the token; toggles off.                                              |
-| 10.10 | [ ] Energy Field Toggle                                  | Two layers (below + above token); both end together.                                               |
-| 10.11 | [ ] Molten Earth Shield Toggle                           | Two layers; both end together.                                                                     |
-| 10.12 | [ ] Bomb Throw                                           | Bomb, shrapnel, explosion, ground crack.                                                           |
-| 10.13 | [ ] Arrows and Bolts                                     | Arrow (or bolt) to each target, correct distance variant.                                          |
-| 10.14 | [ ] Dodecahedron Toggle                                  | Two layers; toggles off.                                                                           |
-| 10.15 | [ ] Energy Strands Toggle                                | Two layers; toggles off.                                                                           |
-| 10.16 | [ ] Weapon Throw and Return                              | Dagger thrown to each target and returns to the thrower.                                           |
-| 10.17 | [ ] Run all of the above **with Sequencer uninstalled**. | Everything works. No `Sequencer is not defined` errors.                                            |
+| #     | Macro                                                    | Expected result                                                                                                           |
+| ----- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 10.1  | [ ] Spike Trap (10 ft)                                   | Select the tile: first run springs the trap and leaves the deployed spikes; second run re-arms it.                        |
+| 10.2  | [ ] Melee Attack (Advanced)                              | Swing (with trail and impact) on each target; switches to a thrown weapon beyond reach.                                   |
+| 10.3  | [ ] Launched Missile                                     | Smoke puff at the launcher, missile, explosion and ground crack on each target.                                           |
+| 10.4  | [ ] Flask Throw                                          | Flask, glass shatter and icy burst on each target.                                                                        |
+| 10.5  | [ ] Bless Toggle                                         | Intro then looping bless on each target; run again to end it.                                                             |
+| 10.6  | [ ] Whirl Toggle                                         | Intro, loop, and outro when toggled off.                                                                                  |
+| 10.7  | [ ] Vortex Toggle                                        | Same as Whirl with the vortex.                                                                                            |
+| 10.8  | [ ] Magic Circle Toggle                                  | Persistent magic circle under the token; toggles off.                                                                     |
+| 10.9  | [ ] Shield Toggle                                        | Persistent shield attached to the token; toggles off.                                                                     |
+| 10.10 | [ ] Energy Field Toggle                                  | Two layers (below + above token); both end together.                                                                      |
+| 10.11 | [ ] Molten Earth Shield Toggle                           | Two layers; both end together.                                                                                            |
+| 10.12 | [ ] Bomb Throw                                           | Bomb, shrapnel, explosion, ground crack.                                                                                  |
+| 10.13 | [ ] Arrows and Bolts                                     | Arrow (or bolt) to each target, correct distance variant.                                                                 |
+| 10.14 | [ ] Dodecahedron Toggle                                  | Two layers; toggles off.                                                                                                  |
+| 10.15 | [ ] Energy Strands Toggle                                | Two layers; toggles off.                                                                                                  |
+| 10.16 | [ ] Weapon Throw and Return                              | Dagger thrown to each target and returns to the thrower.                                                                  |
+| 10.17 | [ ] Fireball, at a near and a far target                 | Ball flies from the caster and lands on each target, then bursts over 20 ft; whoosh, then boom. Works with JB2A disabled. |
+| 10.18 | [ ] Run all of the above **with Sequencer uninstalled**. | Everything works. No `Sequencer is not defined` errors.                                                                   |
 
 ## 11. D&D 5e adapter
 

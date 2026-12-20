@@ -5,7 +5,13 @@
 ### Added
 
 - **PF2e Force Rain** animations, made for SVA (no JB2A needed for them), in `assets/force-rain/`. The rule pack plays the version that matches the actions spent: a cloud raining force shards on the 5-foot square (1 action), a heavier rain over the 10-foot burst (2 actions), or a cloud that gathers shards that dive into every creature in the burst (3 actions).
+- **Fireball** animations and sounds made for SVA, in `assets/fireball/`: a 2-second burst, a flying fireball in 15, 30, 60 and 90 ft versions, and launch and explosion sounds.
+- Example macro **Fireball** (compendium SVA Example Macros): a fireball flies to each target and bursts over 20 ft. It needs no JB2A module.
 - PF2e spells cast as a fixed-action variant get a synthetic trait `actions:1`, `actions:2` or `actions:3`, so rules can tell the versions of a spell apart (`match.traits`). Placed areas now describe the cast variant of the spell, not the base spell.
+
+### Changed
+
+- PF2e **Fireball** plays SVA's own burst and explosion sound instead of JB2A's explosion and a SoundFx Library sound, so it animates without JB2A. Its unused projectile stage (the area preset never played it) is removed.
 
 ## 0.6.3 - 2026-10-13
 

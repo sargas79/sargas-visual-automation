@@ -494,17 +494,13 @@
       "recipe": {
         "version": 1,
         "preset": "area",
-        "animation": "jb2a.fireball.explosion.orange",
-        "options": {},
-        "triggers": ["areaPlaced"],
-        "stages": {
-          "projectile": {
-            "animation": "jb2a.fireball.beam.orange",
-            "options": {}
-          }
+        "animation": "modules/sargas-visual-automation/assets/fireball/fireball_explosion.webm",
+        "options": {
+          "scale": 1.25
         },
+        "triggers": ["areaPlaced"],
         "sound": {
-          "file": "modules/soundfxlibrary/Combat/Single/Spell%20Impact/spell-impact-3.mp3",
+          "file": "modules/sargas-visual-automation/assets/fireball/fireball_explosion.ogg",
           "volume": 0.6
         }
       }
